@@ -1,0 +1,17 @@
+FRAM — project assets
+
+Design and interface copy adapted from Oslo Nye Fagskole, Academic Team.
+PRO1001 - Frontend Essentials - Project Assignment.
+https://www.figma.com/community/file/1651492990588714058
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Photographs extracted from the supplied assignment file and converted to WebP.
+Unsplash photographers credited in its image guide include Rebecca Ritchie,
+Nina Luong, Markus Spiske, Łukasz Rawa, Rodrigo dos Reis, Goh Rhy Yan and
+Matthew Pilachowski. The guide and prototype use different crops and some
+different photographs. The assignment file is the source for all eight images.
+
+Local font files from Fontsource (Arimo and Frank Ruhl Libre).
+Leaflet is included locally. See the respective license files in fonts and vendor.
+Farm address lookup by Kartverket. Map data © OpenStreetMap contributors.
+https://www.openstreetmap.org/copyright
