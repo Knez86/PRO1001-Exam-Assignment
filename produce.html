@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Produce | FRAM</title>
+        <link
+            rel="preload"
+            href="fonts/frank-ruhl-libre-latin-300-normal.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link rel="stylesheet" href="vendor/leaflet.css" />
+        <script src="vendor/leaflet.js" defer></script>
+        <link rel="stylesheet" href="style.css" />
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <a href="#main" class="skip-link">Skip to content</a>
+        <header>
+            <button
+                type="button"
+                data-open="menu"
+                class="menu-button"
+                aria-label="Open menu"
+                aria-haspopup="dialog"
+            >
+                <svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true">
+                    <path d="M1 3h20M1 10h20M1 17h20" stroke="currentColor" stroke-width="2" />
+                </svg>
+            </button>
+            <a class="logo" href="index.html" aria-label="FRAM home">FRAM</a>
+            <button type="button" class="basket-button" data-open="basket" aria-haspopup="dialog">
+                <span class="sr-only">Basket, items</span>
+                <span id="count">0</span>
+            </button>
+        </header>
+
+        <dialog id="menu" aria-label="Navigation">
+            <button class="close" aria-label="Close menu" autofocus>×</button>
+            <a class="logo" href="index.html">FRAM</a>
+            <nav>
+                <a href="produce.html">Products</a>
+                <button data-open="chat">Chat</button>
+                <a href="contact.html">Contact us</a>
+                <button data-open="basket">Checkout</button>
+            </nav>
+        </dialog>
+
+        <main id="main">
+            <section class="catalogue">
+                <h1>Produce</h1>
+                <p>
+                    Explore our selection of seasonal produce, sourced directly from local farms to ensure
+                    peak freshness and quality. Every item is chosen with care, supporting sustainable
+                    practices and bringing the best of the harvest to your table.
+                </p>
+                <div class="products"></div>
+            </section>
+            <section class="split farms">
+                <h2>See our partnering farms</h2>
+                <div class="location">
+                    <div id="map" role="region" aria-label="Map of Braastad Gaard"></div>
+                    <div class="address">
+                        <h3>Braastad Gaard</h3>
+                        <p>Oppdalslinna 242, 2740 Roa, Norway</p>
+                        <a
+                            href="https://www.openstreetmap.org/?mlat=60.30371&amp;mlon=10.63575#map=14/60.30371/10.63575"
+                        >
+                            View larger map
+                        </a>
+                    </div>
+                    <p id="map-status" role="status"></p>
+                    <button id="retry" hidden>Retry map</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <a class="logo" href="index.html">FRAM</a>
+            <h2>Stay updated</h2>
+            <p>
+                Sign up for our newsletter to be the first to know about new produce or other exciting news!
+            </p>
+            <form class="newsletter">
+                <label>
+                    <span class="sr-only">First name</span>
+                    <input autocomplete="given-name" required pattern=".*\S.*" placeholder="First name" />
+                </label>
+                <label>
+                    <span class="sr-only">Email address</span>
+                    <input type="email" autocomplete="email" required placeholder="Email address" />
+                </label>
+                <button type="submit">Send</button>
+                <small>Demo only. No subscription will be created.</small>
+                <span role="status"></span>
+            </form>
+            <a href="contact.html">Contact us</a>
+        </footer>
+
+        <dialog id="basket" aria-labelledby="basket-title">
+            <button class="close" aria-label="Close basket" autofocus>×</button>
+            <h2 id="basket-title">Your basket</h2>
+            <ul id="items"></ul>
+            <p id="total" role="status"></p>
+            <button class="primary" id="checkout">Confirm demo order</button>
+            <p id="confirmation" role="status"></p>
+            <a href="produce.html">Browse our selection</a>
+        </dialog>
+
+        <dialog id="chat" aria-label="FRAM chat">
+            <button class="close" aria-label="Close chat">×</button>
+            <h2>FRAM</h2>
+            <p>
+                Automated FAQ ·
+                <a href="contact.html">Contact us</a>
+            </p>
+            <div id="messages" role="log" aria-label="Chat messages" tabindex="0">
+                <p>What can I help you with today? Ask about farms, produce, delivery or returns.</p>
+            </div>
+            <form id="question">
+                <label for="message">Your question</label>
+                <textarea id="message" required maxlength="300" autofocus></textarea>
+                <button type="submit" class="primary">Send</button>
+            </form>
+        </dialog>
+        <div id="notice" role="status"></div>
+    </body>
+</html>
