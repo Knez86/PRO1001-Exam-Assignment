@@ -217,16 +217,18 @@ nav button:hover {
 /* ==============================
    3. HOMEPAGE
 ============================== */
+
 .hero {
-    height: calc(100svh - 72px);
+    height: min(952px, calc(100svh - 72px));
     min-height: 560px;
-    background:
-        linear-gradient(#0005, #0006),
-        url("images/hills.webp") center/cover;
+
+    background: url("images/hills.webp") center/cover no-repeat;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     text-align: center;
     color: white;
 }
@@ -252,42 +254,48 @@ nav button:hover {
     margin: 40px auto;
 }
 
+
+/* Seasonal selection and chat */
+
 .specials {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .specials section {
-    padding: 64px var(--gutter);
+    padding: 64px clamp(42px, 6.25vw, 128px);
     text-align: center;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 36px;
+
+    min-width: 0;
 }
 
 .specials section:first-child {
-    border-right: 1px solid;
+    border-right: 1px solid var(--text);
 }
 
 .specials section > * {
     width: 100%;
-    max-width: 407px;
 }
 
 .specials h2 {
-    min-height: 2.28em;
     margin-bottom: -20px;
 }
 
 .specials p {
-    font:
-        300 20px/1.2 "Frank Ruhl Libre",
-        Georgia,
-        serif;
+    font-family: Arimo, Arial, sans-serif;
+    font-size: 20px;
+    line-height: 1.2;
+    max-width: 407px;
 }
 
 .specials img {
+    display: block;
+    width: 100%;
     height: 321px;
     object-fit: cover;
     border-radius: 16px;
@@ -297,32 +305,38 @@ nav button:hover {
     margin-top: auto;
 }
 
+
+/* How it works */
+
 .split {
     display: grid;
-    grid-template-columns: 33% 1fr;
+    grid-template-columns: min(33%, 475px) minmax(0, 1fr);
+
     background: var(--cream);
-    border-block: 1px solid;
+    border-block: 1px solid var(--text);
 }
 
 .split h2 {
     display: grid;
     place-items: center;
+
     text-align: center;
     padding: var(--gutter);
-    border-right: 1px solid;
+    border-right: 1px solid var(--text);
 }
 
 .steps li {
     display: grid;
-    grid-template-columns: 38% 1fr;
+    grid-template-columns: min(38%, 342px) minmax(0, 1fr);
     align-items: center;
     gap: 18px;
+
     min-height: 214px;
     padding: 36px var(--gutter) 36px 30px;
 }
 
 .steps li + li {
-    border-top: 1px solid;
+    border-top: 1px solid var(--text);
 }
 
 .steps li:first-child {
@@ -335,9 +349,11 @@ nav button:hover {
     margin-top: 24px;
 }
 
+
 /* ==============================
    4. PRODUCE AND CAROUSEL
 ============================== */
+
 .popular,
 .catalogue {
     padding: 64px var(--gutter);
@@ -371,12 +387,21 @@ nav button:hover {
 
 .controls button,
 #items button {
-    border: 1px solid;
+    border: 1px solid var(--text);
     border-radius: 50%;
     width: 42px;
     height: 42px;
     font-size: 22px;
 }
+
+.controls button:hover:not(:disabled),
+#items button:hover:not(:disabled) {
+    background: var(--text);
+    color: white;
+}
+
+
+/* Product grid */
 
 .products {
     display: grid;
@@ -384,19 +409,30 @@ nav button:hover {
     gap: 28px;
 }
 
+
+/* Popular produce carousel */
+
 .carousel {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: calc((100% - 56px) / 3);
+    grid-auto-columns: min(500px, calc((100% - 56px) / 3));
+
+    max-width: 1556px;
+    width: 100%;
+
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
+
     padding-bottom: 16px;
 }
 
-article {
+.carousel article {
     scroll-snap-align: start;
 }
+
+
+/* Product images */
 
 .photo {
     position: relative;
@@ -408,18 +444,24 @@ article {
 }
 
 .photo img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     border-radius: 16px;
 }
 
+
+/* Add to basket button */
+
 .photo button {
     position: absolute;
     right: 18px;
     bottom: 18px;
+
     color: white;
     background: var(--text);
+
     padding: 10px 18px;
     border-radius: 44px;
 }
@@ -428,10 +470,14 @@ article {
     background: var(--red);
 }
 
+
+/* Product information */
+
 .details {
     display: flex;
     justify-content: space-between;
     gap: 8px;
+
     font-size: 24px;
     margin-top: 18px;
 }
@@ -449,12 +495,15 @@ article {
     margin-top: 8px;
 }
 
+
 /* ==============================
    5. PARTNER FARM MAP
 ============================== */
+
 .location {
     min-width: 0;
     margin: 64px;
+
     position: relative;
     isolation: isolate;
 }
@@ -469,7 +518,9 @@ article {
     position: absolute;
     left: 18px;
     top: 18px;
+
     max-width: calc(100% - 36px);
+
     padding: 14px;
     background: white;
     box-shadow: 0 2px 6px #0003;
@@ -504,9 +555,11 @@ article {
     box-shadow: 0 1px 5px #0007;
 }
 
+
 /* ==============================
    6. FORMS AND FOOTER
 ============================== */
+
 footer {
     background: var(--red);
     color: white;
@@ -516,19 +569,20 @@ footer {
 footer .logo {
     display: block;
     font-size: 48px;
+
     padding-bottom: 24px;
-    border-bottom: 1px solid;
+    border-bottom: 1px solid white;
     margin-bottom: 34px;
 }
 
 footer p {
-    font:
-        300 24px/1.3 "Frank Ruhl Libre",
-        Georgia,
-        serif;
+    font: 300 24px/1.3 "Frank Ruhl Libre", Georgia, serif;
     max-width: 448px;
     margin: 42px 0 34px;
 }
+
+
+/* Form settings */
 
 form {
     display: grid;
@@ -544,12 +598,15 @@ input,
 textarea,
 select {
     display: block;
+
     background: white;
     border: 1px solid var(--muted);
     padding: 10px 14px;
+
     min-height: 44px;
     border-radius: 4px;
     width: 100%;
+
     color: var(--text);
 }
 
@@ -575,6 +632,9 @@ input::placeholder {
     background: var(--cream);
 }
 
+
+/* Contact form */
+
 .contact {
     padding: 64px max(var(--gutter), calc(50% - 300px));
 }
@@ -583,23 +643,30 @@ input::placeholder {
     margin-top: 6px;
 }
 
+
 /* ==============================
    7. BASKET AND CHAT
 ============================== */
+
 dialog h2 {
     font-size: 26px;
     padding-right: 32px;
     margin-bottom: 18px;
 }
 
+
+/* Shopping basket */
+
 #items li {
     list-style: none;
-    border-bottom: 1px solid;
+    border-bottom: 1px solid var(--text);
+
     display: flex;
     gap: 10px;
     align-items: center;
-    padding: 16px 0;
     flex-wrap: wrap;
+
+    padding: 16px 0;
 }
 
 #items span:first-child {
@@ -612,15 +679,20 @@ dialog h2 {
     margin: 20px 0;
 }
 
+
+/* Chat messages */
+
 #messages {
     height: clamp(160px, 45vh, 440px);
     overflow: auto;
-    margin: 20px 0;
     overflow-wrap: anywhere;
+
+    margin: 20px 0;
+    padding: 6px;
+
     display: flex;
     flex-direction: column;
     gap: 14px;
-    padding: 6px;
 }
 
 #messages p {
@@ -631,21 +703,264 @@ dialog h2 {
 }
 
 #messages .user {
-    align-self: end;
+    align-self: flex-end;
     background: var(--light-blue);
 }
+
+
+/* User notifications */
 
 #notice:not(:empty) {
     position: fixed;
     z-index: 11;
+
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
+
     background: var(--text);
     color: white;
+
     border-radius: 8px;
     padding: 12px 20px;
+
     width: max-content;
     max-width: 92%;
+
     pointer-events: none;
+}
+
+
+/* ==============================
+   8. ACCESSIBILITY
+============================== */
+
+:focus-visible {
+    outline: 3px solid #174BA3;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px white;
+}
+
+:where(a, button, input, textarea, select, [tabindex]) {
+    scroll-margin-block: 90px;
+}
+
+
+/* Screen reader and skip link */
+
+.sr-only,
+.skip-link:not(:focus) {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.skip-link:focus {
+    position: fixed;
+    top: 10px;
+    left: 12px;
+    z-index: 20;
+
+    background: white;
+    color: var(--text);
+    padding: 10px;
+}
+
+
+/* Reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* ==============================
+   9. RESPONSIVE DESIGN
+============================== */
+
+
+/* Tablets and smaller desktops */
+
+@media (max-width: 1000px) {
+    :root {
+        --gutter: 24px;
+    }
+
+    .specials section {
+        padding: 54px 32px;
+    }
+
+    .specials h2 {
+        min-height: 2.28em;
+    }
+
+    .specials img {
+        height: 280px;
+    }
+
+    .products:not(.carousel) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .carousel {
+        grid-auto-columns: calc((100% - 28px) / 2);
+    }
+
+    .location {
+        margin: 24px;
+    }
+
+    h1,
+    h2,
+    .hero p {
+        font-size: 30px;
+    }
+
+    .details {
+        font-size: 20px;
+    }
+}
+
+
+/* Mobile devices */
+
+@media (max-width: 700px) {
+    :root {
+        --gutter: 18px;
+    }
+
+    h1,
+    h2,
+    .hero p,
+    nav a,
+    nav button {
+        font-size: 22px;
+    }
+
+    .hero {
+        height: 561px;
+        min-height: 0;
+    }
+
+    .hero h1 {
+        font-size: 75px;
+    }
+
+    .hero p {
+        max-width: 280px;
+    }
+
+    .hero p::before {
+        margin: 32px auto;
+        height: 239px;
+    }
+
+    .specials,
+    .split,
+    .steps li {
+        display: block;
+    }
+
+    .specials section {
+        padding: 64px 18px;
+    }
+
+    .specials section:first-child,
+    .split h2 {
+        border-right: 0;
+    }
+
+    .specials section + section {
+        padding-top: 0;
+    }
+
+    .specials h2 {
+        min-height: auto;
+    }
+
+    .specials img {
+        height: 321px;
+    }
+
+    .specials p,
+    .catalogue > p,
+    .contact > p {
+        font: 16px/1.3 Arimo, Arial, sans-serif;
+    }
+
+    .split h2 {
+        padding: 48px 18px;
+    }
+
+    .steps li,
+    .steps li:first-child {
+        min-height: 0;
+        border-top: 1px solid var(--text);
+        padding: 40px 18px;
+    }
+
+    .steps h3 {
+        font-size: 18px;
+        margin-bottom: 18px;
+    }
+
+    .products:not(.carousel) {
+        grid-template-columns: 1fr;
+    }
+
+    .carousel {
+        grid-auto-columns: 92%;
+    }
+
+    .photo {
+        height: 250px;
+    }
+
+    .carousel .photo {
+        height: 320px;
+    }
+
+    .details {
+        margin-top: 12px;
+    }
+
+    .weight {
+        font-size: 16px;
+        margin-top: 4px;
+    }
+
+    .location {
+        margin: 0 18px 48px;
+    }
+
+    footer p {
+        font-size: 18px;
+    }
+
+    dialog {
+        padding: 24px 18px;
+    }
+}
+
+
+/* Smaller mobile devices */
+
+@media (max-width: 380px) {
+    .row {
+        flex-wrap: wrap;
+    }
+
+    .details {
+        font-size: 18px;
+    }
+
+    .specials img {
+        height: 260px;
+    }
 }
