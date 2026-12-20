@@ -90,7 +90,16 @@
                 </label>
                 <label>
                     <span class="sr-only">Email address</span>
-                    <input type="email" autocomplete="email" required placeholder="Email address" />
+                     <input
+                            type="email"
+                            autocomplete="email"
+                            required
+                            maxlength="150"
+                            placeholder="Email address"
+                            pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+                            title="Enter a valid email address, such as name@example.com."
+                        />
+                    </label>
                 </label>
                 <button type="submit">Send</button>
                 <small>Demo only. No subscription will be created.</small>
