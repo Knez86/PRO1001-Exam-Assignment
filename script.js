@@ -249,3 +249,71 @@ document.querySelector("#question").addEventListener("submit", (event) => {
     message.value = "";
     message.focus();
 });
+
+/* ==============================
+   7. KARTVERKET AND OPENSTREETMAP
+============================== */
+
+const mapContainer = document.querySelector("#map");
+const mapStatus = document.querySelector("#map-status");
+const retry = document.querySelector("#retry");
+let map;
+
+function mapError() {
+    mapStatus.textContent = "The farm map could not load. Use the address above or try again.";
+    retry.hidden = false;
+}
+
+async function loadMap() {
+    retry.hidden = true;
+    mapStatus.textContent = "Loading farm map…";
+    if (map) {
+        map.remove();
+        map = null;
+    }
+    // Only the fixed farm address is sent to Kartverket.
+    const url = "https://ws.geonorge.no/adresser/v1/sok?sok=Oppdalslinna%20242%20Roa";
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+        const response = await fetch(url, { signal: controller.signal });
+        if (!response.ok) throw new Error("Address lookup failed");
+        const data = await response.json();
+        const point = data.adresser[0]?.representasjonspunkt;
+        if (!Number.isFinite(point?.lat) || !Number.isFinite(point?.lon))
+            throw new Error("Missing coordinates");
+        const position = [point.lat, point.lon];
+        map = L.map(mapContainer, { scrollWheelZoom: false, zoomControl: false }).setView(position, 13);
+        L.control.zoom({ position: "bottomright" }).addTo(map);
+        const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution:
+                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        });
+        // Tile downloads are separate from the address request.
+        const tileTimeout = setTimeout(mapError, 12000);
+        tiles.on("tileerror", mapError);
+        tiles.once("load", () => {
+            clearTimeout(tileTimeout);
+            if (retry.hidden) mapStatus.textContent = "Farm location found for Braastad Gaard.";
+        });
+        map.once("unload", () => {
+            clearTimeout(tileTimeout);
+            tiles.off("tileerror", mapError);
+        });
+        tiles.addTo(map);
+        const icon = L.divIcon({ className: "pin", iconSize: [22, 22] });
+        L.marker(position, { icon, title: "Braastad Gaard", keyboard: false, interactive: false }).addTo(
+            map,
+        );
+    } catch {
+        mapError();
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
+if (mapContainer) {
+    retry.addEventListener("click", loadMap);
+    loadMap();
+}
